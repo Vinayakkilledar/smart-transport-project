@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <h2>📊 Live Crowd Monitoring Dashboard</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Live Crowd Level</h3>
+            <h1 id="crowdCount">0</h1>
+            <p id="crowdStatus">Normal</p>
+        </div>
+
+        <div class="card">
+            <h3>Prediction (Next 30 mins)</h3>
+            <h1 id="prediction">0</h1>
+        </div>
+    </div>
+
+    <!-- AI Predictions Panel -->
+    <div class="glass-panel ai-panel" style="grid-column: span 12;">
+        <div class="panel-header">
+            <h3><i class="fas fa-brain"></i> Advanced AI Predictive Analytics (+30m)</h3>
+        </div>
+        <div class="panel-content ai-content" style="display: flex; gap: 20px; flex-wrap: wrap;">
+            <div class="ai-status-container" style="flex: 1 1 100%; max-width: 100%;">
+                <div class="ai-indicator">
+                    <i class="fas fa-robot beep"></i>
+                    <span id="aiPredictionText">Analyzing historical patterns and live flows...</span>
+                </div>
+
+                <div class="ai-advanced-metrics"
+                    style="margin-top: 15px; padding: 15px; background: rgba(0,0,0,0.05); border-radius: 8px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <strong>AI Confidence Score:</strong>
+                        <span id="aiConfidenceScore" style="font-weight: bold; color: var(--primary-color);">--%</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column;">
+                        <strong>Actionable Recommendation:</strong>
+                        <span id="aiRecommendation" style="margin-top: 5px; font-size: 0.9em; color: #4b5563;">Awaiting
+                            data...</span>
+                    </div>
+                </div>
+
+                <!-- Predictive Map Toggle -->
+                <button id="predictiveMapToggle" class="control-btn"
+                    style="margin-top: 15px; width: 100%; justify-content: center; background: rgba(37, 99, 235, 0.1); color: var(--primary-color); border: 1px solid var(--primary-color);">
+                    <i class="fas fa-forward"></i> Preview +30m Map State
+                </button>
+            </div>
+
+            <div class="ai-graph-container" style="flex: 1 1 100%; height: 200px; position: relative; max-width: 100%;">
+                <canvas id="aiTrendChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="chart-container">
+        <canvas id="crowdChart"></canvas>
+    </div>
+
+    <h3>🚨 Alerts</h3>
+    <div id="alertBox"></div>
+
+    <script src="js/ai.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>

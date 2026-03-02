@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Transport Crowd Management - Home</title>
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBx7Pv3UcKfBAhKGyvue5ynuTbzIGhGbcU&libraries=visualization&callback=initMap"
+        async defer></script>
+</head>
+
+<body>
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-city"></i>
+                <span>Smart Transport</span>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="Toggle navigation map">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="#" class="nav-link active">Home</a>
+                <a href="index.html" class="nav-link">Dashboard</a>
+                <a href="#" class="nav-link">Analytics</a>
+                <a href="#" class="nav-link" id="settingsBtn">Settings</a>
+            </nav>
+            <div class="system-status">
+                <div class="status-indicator" id="systemStatus">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Normal</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with System Overview -->
+    <section class="hero-section">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Smart City Transport Management</h1>
+                <p class="hero-subtitle">Real-time crowd monitoring and intelligent transport optimization</p>
+                <div class="location-filters">
+                    <div class="filter-group">
+                        <select id="countrySelect" class="premium-select">
+                            <option value="">Select Country</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <select id="stateSelect" class="premium-select" disabled>
+                            <option value="">Select State</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <select id="districtSelect" class="premium-select" disabled>
+                            <option value="">Select District</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <button id="locationSubmitBtn" class="control-btn active"
+                            style="padding: 12px 24px; font-size: 1rem; border-radius: 8px; border: none; cursor: pointer;"
+                            disabled>Enter</button>
+                    </div>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalStops">8</div>
+                        <div class="stat-label">Active Stops</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalPeople">0</div>
+                        <div class="stat-label">People Monitored</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="systemEfficiency">95%</div>
+                        <div class="stat-label">System Efficiency</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- System Overview Section -->
+        <section class="overview-section">
+            <div class="container">
+                <h2 class="section-title">System Overview</h2>
+                <div class="overview-grid">
+                    <div class="overview-card">
+                        <div class="card-icon">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <h3>Live Mapping</h3>
+                        <p>Real-time visualization of crowd density across all transport hubs</p>
+                        <div class="card-metric">
+                            <span id="activeZones">12</span> active zones
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="card-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Crowd Analytics</h3>
+                        <p>AI-powered predictions and crowd flow optimization</p>
+                        <div class="card-metric">
+                            <span id="predictionAccuracy">94%</span> accuracy
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="card-icon">
+                            <i class="fas fa-bus"></i>
+                        </div>
+                        <h3>Fleet Management</h3>
+                        <p>Dynamic resource allocation based on demand patterns</p>
+                        <div class="card-metric">
+                            <span id="activeBuses">24</span> vehicles deployed
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="card-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h3>Alert System</h3>
+                        <p>Proactive notifications for congestion management</p>
+                        <div class="card-metric">
+                            <span id="activeAlerts">0</span> active alerts
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Section with Heatmap -->
+        <section class="map-section">
+            <div class="container">
+                <div class="map-header">
+                    <h2 class="section-title">City Crowd Heatmap</h2>
+                    <div class="map-controls">
+                        <button class="control-btn active" id="heatmapToggle">
+                            <i class="fas fa-fire"></i> Heatmap
+                        </button>
+                        <button class="control-btn" id="markersToggle">
+                            <i class="fas fa-map-pin"></i> Markers
+                        </button>
+                        <button class="control-btn" id="refreshMap">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <div id="cityMap"></div>
+                    <div class="map-overlay">
+                        <div class="overlay-info">
+                            <div class="info-item">
+                                <span class="info-label">Last Updated:</span>
+                                <span class="info-value" id="lastUpdated">Just now</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Data Points:</span>
+                                <span class="info-value" id="dataPoints">8</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Real-time Metrics Section -->
+        <section class="metrics-section">
+            <div class="container">
+                <h2 class="section-title">Real-time Metrics</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h4>Crowd Density</h4>
+                            <span class="metric-trend up" id="crowdTrend">
+                                <i class="fas fa-arrow-up"></i> 12%
+                            </span>
+                        </div>
+                        <div class="metric-value">
+                            <span id="crowdDensity">0</span>
+                            <small>people/stop</small>
+                        </div>
+                        <div class="metric-chart">
+                            <canvas id="crowdChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h4>System Load</h4>
+                            <span class="metric-trend stable" id="loadTrend">
+                                <i class="fas fa-minus"></i> Stable
+                            </span>
+                        </div>
+                        <div class="metric-value">
+                            <span id="systemLoad">0</span>
+                            <small>% capacity</small>
+                        </div>
+                        <div class="metric-chart">
+                            <canvas id="loadChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h4>Response Time</h4>
+                            <span class="metric-trend down" id="responseTrend">
+                                <i class="fas fa-arrow-down"></i> 8%
+                            </span>
+                        </div>
+                        <div class="metric-value">
+                            <span id="responseTime">0</span>
+                            <small>seconds</small>
+                        </div>
+                        <div class="metric-chart">
+                            <canvas id="responseChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="metric-card" style="grid-column: span 3;">
+                        <div class="metric-header">
+                            <h4><i class="fas fa-brain"></i> AI Crowd Prediction</h4>
+                        </div>
+                        <div class="metric-value">
+                            <span id="aiPredictionText" style="font-size: 1.2rem;">Analyzing trends...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Admin Settings Modal -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeSettings">&times;</span>
+            <h2>System Configuration</h2>
+
+            <div class="form-group">
+                <label>Polling Interval (seconds)</label>
+                <input type="number" id="settingPollInterval" value="5" min="1" max="60">
+            </div>
+
+            <div class="form-group">
+                <label>Moderate Threshold (%)</label>
+                <input type="number" id="settingModThreshold" value="50" min="1" max="100">
+            </div>
+
+            <div class="form-group">
+                <label>Critical Threshold (%)</label>
+                <input type="number" id="settingCritThreshold" value="80" min="1" max="100">
+            </div>
+
+            <button class="control-btn active" id="saveSettingsBtn" style="width: 100%; margin-top: 15px;">Save
+                Configuration</button>
+        </div>
+    </div>
+
+    <!-- Alert Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Alarm Audio Source -->
+    <audio id="alertSound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3"
+        preload="auto"></audio>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-city"></i>
+                    <span>Smart Transport System</span>
+                </div>
+                <div class="footer-info">
+                    <p>© 2024 Smart City Initiative. Real-time transport management solution.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/home.js"></script>
+</body>
+
+</html>

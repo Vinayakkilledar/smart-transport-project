@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Public Transport - Multi Bus Stop Simulation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+</head>
+<body>
+    <header>
+        <h1>� Smart Public Transport Monitor</h1>
+        <div class="live-indicator">
+            <span class="live-dot"></span>
+            Live Updates
+        </div>
+        <div class="current-time" id="currentTime"></div>
+    </header>
+
+    <main>
+        <section class="map-section">
+            <div class="map-controls">
+                <button id="toggleHeatmap" class="control-btn">🔥 Toggle Heatmap</button>
+                <button id="toggleBuses" class="control-btn">🚌 Toggle Buses</button>
+                <button id="resetView" class="control-btn">🎯 Reset View</button>
+            </div>
+            <div id="map"></div>
+        </section>
+
+        <section class="dashboard-section">
+            <div class="alerts-section">
+                <h2>🚨 Smart Alerts</h2>
+                <div class="alerts-container" id="alertsContainer">
+                    <!-- Alerts will be dynamically added here -->
+                </div>
+            </div>
+
+            <section class="bus-stops-grid">
+                <h2>📍 Bus Stops Monitor</h2>
+                <div class="grid" id="busStopsGrid">
+                    <!-- Bus stop cards will be dynamically generated -->
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <!-- Modal for detailed graphs -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Bus Stop Details</h2>
+            <div class="modal-body">
+                <div class="chart-container">
+                    <canvas id="crowdChart"></canvas>
+                </div>
+                <div class="predictions">
+                    <h3>🤖 AI Predictions</h3>
+                    <div id="predictionContent"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script-leaflet.js"></script>
+</body>
+</html>
